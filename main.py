@@ -13,7 +13,8 @@ THE MARKET TODAY (checked before picking, 6 Dec 2026 ~11:20 WIB):
     warned frontier AI may threaten current encryption.
   * Yet Bitcoin clawed back from ~$40.8k to ~$43k and keeps trading into the
     Fed meeting on 8-9 Dec. The market is not flatlining quietly; it is
-    staggering on after being killed.
+    staggering on after being killed. (Saturday low $40,833 on Binance;
+    recovered to $43,289 by 21:08 UTC.)
 
 FIRST PICK (revised away): U+1FAA6 headstone — "here lies the market".
   It says the market died, which is true, but it misses the second half of
@@ -40,6 +41,9 @@ EMOJI = "\U0001F9DF"  # ZOMBIE — the market today: dead, but still walking.
 
 
 def main() -> None:
+    # Guard the gate: the entry must be exactly one emoji, nothing else.
+    if len(EMOJI) != 1:
+        raise ValueError("entry must be exactly one emoji, got %r" % EMOJI)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(EMOJI)
